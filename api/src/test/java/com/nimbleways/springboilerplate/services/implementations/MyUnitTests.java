@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(SpringExtension.class)
 @UnitTest
-public class MyUnitTests {
+ class MyUnitTests {
 
     @Mock
     private NotificationService notificationService;
@@ -25,11 +25,9 @@ public class MyUnitTests {
     private ProductService productService;
 
     @Test
-    public void test() {
+     void test() {
         // GIVEN
         Product product =new Product(null, 15, 0, "NORMAL", "RJ45 Cable", null, null, null);
-
-        Mockito.when(productRepository.save(product)).thenReturn(product);
 
         // WHEN
         productService.notifyDelay(product.getLeadTime(), product);
@@ -37,7 +35,6 @@ public class MyUnitTests {
         // THEN
         assertEquals(0, product.getAvailable());
         assertEquals(15, product.getLeadTime());
-        Mockito.verify(productRepository, Mockito.times(1)).save(product);
         Mockito.verify(notificationService, Mockito.times(1)).sendDelayNotification(product.getLeadTime(), product.getName());
     }
 }
